@@ -12,13 +12,17 @@ loop{
  io::stdin()
   .read_line(&mut guess)
   .expect("failed to read line");
-let guess:u32= guess.trim().parse().expect("please type a number!");
+let guess: u32= match guess.trim().parse(){
+  Ok(num)=>num,
+  Err(_)=>continue,
+};
 
   println!("your guess:{guess}");
 
   match guess.cmp(&secret_number){
     Ordering::Less => println!("TOO SMALL!"),
     Ordering::Greater => println!("TOO LARGE"),
-    Ordering::Equal => println!("You win!..yayyy!"),
+    Ordering::Equal => {println!("You win!..yayyy!");
+    break;}
   }}
 }
